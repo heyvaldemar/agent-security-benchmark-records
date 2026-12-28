@@ -10,8 +10,8 @@ A machine that runs the benchmark at night has to put its records somewhere, so 
 
 ## How a record moves
 
-1. The machine pushes a branch, `local-runs/<UTC date>-linux<id>`, that holds the records of its runs and nothing else.
-2. A workflow in agent-security-benchmark reads the branch without a credential and refuses anything that is not a well-formed record.
-3. It signs what is left and keeps each record there, next to its signature.
+1. The machine pushes a branch, `local-runs/<UTC date>-linux<id>`, that holds up to 25 records of its runs and nothing else.
+2. A workflow in agent-security-benchmark ([`local-runs.yml`](https://github.com/heyvaldemar/agent-security-benchmark/blob/main/.github/workflows/local-runs.yml)) reads the branch without a credential and refuses anything that is not a well-formed record. It takes a limited number of records in a run, and the rest wait for the next one.
+3. It signs what is left, keyless, and keeps each record there, next to its signature, on a branch of the same name.
 
-The workflow is being written. Until it is merged, whatever is here waits.
+A record is read as data. Nothing in this repository is run.
